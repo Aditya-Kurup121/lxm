@@ -10,10 +10,10 @@ export default function MaterialShowcase() {
         <img key={platform} src={`/stills/finish-${platform}.webp`} alt="" loading="lazy" width="2160" height="999" className="still absolute inset-0 h-full w-full object-contain" />
         <Scene name="material" finish={platform} />
       </div>
-      <fieldset className="grid lg:grid-cols-2">
+      <fieldset className="mt-4 grid gap-4 px-edge pb-16 md:pb-24 lg:grid-cols-2 lg:gap-6">
         <legend className="sr-only">Choose a material platform</legend>
         {platforms.map((p) => (
-          <label key={p.id} className="group relative isolate cursor-pointer border-t border-graphite/35 px-edge py-9 has-focus-visible:outline-2 has-focus-visible:-outline-offset-4 has-focus-visible:outline-graphite lg:py-14 lg:odd:border-r">
+          <label key={p.id} className="group relative isolate cursor-pointer overflow-hidden rounded-card border border-graphite/35 px-6 py-8 has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-graphite md:px-9 lg:py-11">
             <input type="radio" name="platform" value={p.id} checked={platform === p.id} onChange={() => setPlatform(p.id)} aria-describedby={`platform-${p.id}`} className="peer sr-only" />
             <span aria-hidden="true" className="absolute inset-0 -z-10 origin-bottom scale-y-0 bg-midnight transition-transform duration-500 ease-settle peer-checked:scale-y-100" />
             <span aria-hidden="true" className="absolute inset-x-0 top-0 h-[3px] origin-left scale-x-0 bg-ember transition-transform delay-150 duration-700 ease-settle peer-checked:scale-x-100" />

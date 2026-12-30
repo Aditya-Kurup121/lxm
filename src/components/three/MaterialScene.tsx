@@ -63,7 +63,7 @@ function Fan({ platform }: { platform: PlatformId }) {
     const sway = still ? 0 : Math.sin(clock.elapsedTime * 0.4) * 0.12;
     tilt.current.rotation.y += (-0.5 + sway + t.yaw - tilt.current.rotation.y) * ease;
     tilt.current.rotation.x += (0.12 + t.pitch - tilt.current.rotation.x) * ease;
-    if (!still) spin.current.rotation.z += dt * 0.35;
+    if (!still) spin.current.rotation.z -= dt * 0.35;
     tilt.current.updateMatrixWorld();
     planes.composite.set(new THREE.Vector3(-1, -0.36, 0).normalize(), cut.current).applyMatrix4(tilt.current.matrixWorld);
     planes.alloy.copy(planes.composite).negate();

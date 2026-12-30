@@ -23,6 +23,9 @@
   --spacing-edge: clamp(1.25rem, 3.9vw, 5rem);
   --spacing-section: clamp(6rem, 13vw, 13rem);
 
+  --radius-control: 0.625rem;
+  --radius-card: 1.125rem;
+
   --ease-settle: cubic-bezier(0.2, 0.7, 0.1, 1);
 }
 
@@ -56,7 +59,7 @@
 
   .button {
     display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0 1.6rem;
-    border: 1px solid currentColor; border-radius: 2px; font-weight: 600; font-size: 0.95rem; white-space: nowrap;
+    border: 1px solid currentColor; border-radius: var(--radius-control); font-weight: 600; font-size: 0.95rem; white-space: nowrap;
     position: relative; isolation: isolate; overflow: hidden; transition: color 0.35s var(--ease-settle), border-color 0.35s;
   }
   /* The fill slides off or on along the blade angle. */

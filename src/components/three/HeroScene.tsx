@@ -6,7 +6,7 @@ import Stage, { Studio, isStill } from './Stage';
 import { bladeSheet, turned, LEADING_EDGE } from './blade';
 import { useMaterials } from './materials';
 
-const BLADES = 6;
+const BLADES = 5;
 const REST = new THREE.Euler(-0.3, 0.42, 0);
 
 function Rotor() {
@@ -52,7 +52,7 @@ function Rotor() {
     const push = Math.min(1.4, Math.abs(y - lastScroll.current) * 0.02);
     lastScroll.current = y;
     speed.current = THREE.MathUtils.damp(speed.current, 0.14 + push, push > 0.05 ? 4 : 0.9, dt);
-    spin.current.rotation.z += speed.current * dt;
+    spin.current.rotation.z -= speed.current * dt;
     const g = tilt.current;
     g.rotation.x = THREE.MathUtils.damp(g.rotation.x, REST.x + pointer.current.y * 0.13, 2.4, dt);
     g.rotation.y = THREE.MathUtils.damp(g.rotation.y, REST.y + pointer.current.x * 0.17, 2.4, dt);
@@ -81,7 +81,7 @@ function Rotor() {
 
 export default function HeroScene() {
   return (
-    <Stage label="Six-blade carbon-fibre rotor turning slowly in side light" camera={{ fov: 28, position: [-2.3, -1, 8.2], near: 0.5, far: 40 }} shadows>
+    <Stage label="Five-blade carbon-fibre propeller turning slowly clockwise in side light" camera={{ fov: 28, position: [-2.3, -1, 8.2], near: 0.5, far: 40 }} shadows>
       <Studio mood="dark" />
       <directionalLight position={[-5, 7.5, 6.3]} intensity={2.4} castShadow shadow-mapSize={[1024, 1024]} shadow-bias={-0.0006} shadow-normalBias={0.02}>
         <orthographicCamera attach="shadow-camera" args={[-3.4, 3.4, 3.4, -3.4, 2, 20]} />

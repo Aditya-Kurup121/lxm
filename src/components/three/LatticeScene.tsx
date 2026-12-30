@@ -61,7 +61,7 @@ function Lattice() {
     pointer.current.x = THREE.MathUtils.damp(pointer.current.x, mouse.x, 2.5, dt);
     pointer.current.y = THREE.MathUtils.damp(pointer.current.y, mouse.y, 2.5, dt);
     place(progress.current, clock.elapsedTime);
-    group.current.rotation.set(0.42 - pointer.current.y * 0.2, 0.6 + clock.elapsedTime * 0.12 + pointer.current.x * 0.3, 0);
+    group.current.rotation.set(0.42 - pointer.current.y * 0.2, 0.6 - clock.elapsedTime * 0.12 + pointer.current.x * 0.3, 0);
   });
 
   return (

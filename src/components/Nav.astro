@@ -1,13 +1,13 @@
 ---
-import { Menu, X } from 'lucide-react';
+import { ChevronRight, Menu, X } from 'lucide-react';
 import { nav } from '../content';
 ---
 <header data-nav class="group fixed inset-x-0 top-0 z-50 text-offwhite transition-colors duration-500 data-[solid=true]:text-midnight">
   <div class="absolute inset-0 origin-top scale-y-0 border-b border-titanium bg-offwhite transition-transform duration-500 ease-settle group-data-[solid=true]:scale-y-100"></div>
   <div class="bar relative flex items-center justify-between px-edge">
     <a href="#top" class="logo relative block shrink-0" aria-label="Luxarde Advanced Materials, back to top">
-      <img src="/brand/luxarde-white-compact.svg" alt="" width="174" height="28" class="absolute inset-0 h-full w-full transition-opacity duration-500 group-data-[solid=true]:opacity-0" />
-      <img src="/brand/luxarde-navy-compact.svg" alt="" width="174" height="28" class="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-500 group-data-[solid=true]:opacity-100" />
+      <img src="/brand/luxarde-white.svg" alt="" width="1182" height="214" class="absolute inset-0 h-full w-full transition-opacity duration-500 group-data-[solid=true]:opacity-0" />
+      <img src="/brand/luxarde-navy.svg" alt="" width="1182" height="214" class="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-500 group-data-[solid=true]:opacity-100" />
     </a>
     <nav aria-label="Main" class="menu-links hidden font-medium md:flex">
       {nav.map((n) => <a href={n.href} class="link">{n.label}</a>)}
@@ -16,31 +16,45 @@ import { nav } from '../content';
   </div>
 </header>
 
-<dialog data-menu aria-label="Menu" class="menu m-0 h-dvh max-h-none w-full max-w-none bg-midnight text-offwhite">
-  <div class="flex h-full flex-col px-edge pb-10">
-    <div class="flex h-20 shrink-0 items-center justify-between">
-      <img src="/brand/luxarde-white-compact.svg" alt="Luxarde" width="174" height="28" />
-      <button type="button" data-menu-close aria-label="Close menu" class="-mr-3 grid size-12 place-items-center"><X size={26} strokeWidth={1.6} aria-hidden="true" /></button>
-    </div>
-    <nav aria-label="Mobile" class="mt-auto flex flex-col">
-      {nav.map((n) => <a href={n.href} class="font-display py-2 text-5xl leading-tight font-bold tracking-[-0.04em]">{n.label}</a>)}
-    </nav>
+<dialog data-menu aria-label="Menu" class="menu">
+  <div class="menu-head">
+    <p>Menu</p>
+    <button type="button" data-menu-close aria-label="Close menu" class="grid size-12 place-items-center"><X size={24} strokeWidth={1.6} aria-hidden="true" /></button>
   </div>
+  <nav aria-label="Mobile">
+    <ul>
+      {nav.map((n) => <li><a href={n.href}>{n.label}<ChevronRight size={18} strokeWidth={1.6} aria-hidden="true" /></a></li>)}
+    </ul>
+    <a href="#contact" class="button button-ember">Discuss a project</a>
+  </nav>
 </dialog>
 
 <style>
   /* Roomy over the first page, compact once the page moves under it. */
   .bar { height: 5rem; transition: height 0.5s var(--ease-settle); }
-  .logo { width: 10.9rem; aspect-ratio: 1330 / 214; transition: width 0.5s var(--ease-settle); }
+  .logo { width: 12.5rem; aspect-ratio: 1182 / 214; transition: width 0.5s var(--ease-settle); }
   .menu-links { gap: 2.5rem; font-size: 0.95rem; }
   @media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
     .menu-links { gap: calc(3.25 * var(--u)); font-size: clamp(0.95rem, calc(1.04 * var(--u)), 1.25rem); font-weight: 450; margin-right: -0.8vw; }
     header:not([data-solid='true']) .bar { height: max(5rem, calc(7.25 * var(--u))); }
-    header:not([data-solid='true']) .logo { width: max(10.9rem, calc(15.15 * var(--u))); }
+    header:not([data-solid='true']) .logo { width: max(13rem, calc(15.15 * var(--u))); }
   }
-  .menu { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); transition: clip-path 0.55s var(--ease-settle), display 0.55s allow-discrete, overlay 0.55s allow-discrete; }
-  .menu[open] { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
-  @starting-style { .menu[open] { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); } }
+
+  /* Phone menu: a panel from the right, with the page still visible and dimmed beside it. */
+  .menu { position: fixed; inset: 0 0 0 auto; margin: 0; width: min(19rem, 80vw); height: 100dvh; max-width: none; max-height: none; flex-direction: column; padding: 0 1.5rem max(1.5rem, env(safe-area-inset-bottom)); overflow-y: auto; background: var(--color-midnight); color: var(--color-offwhite); border-radius: var(--radius-card) 0 0 var(--radius-card); transform: translateX(100%); transition: transform 0.45s var(--ease-settle), display 0.45s allow-discrete, overlay 0.45s allow-discrete; }
+  .menu[open] { display: flex; transform: none; }
+  .menu::backdrop { background: #02080d00; transition: background-color 0.45s, display 0.45s allow-discrete, overlay 0.45s allow-discrete; }
+  .menu[open]::backdrop { background: #02080da6; }
+  @starting-style { .menu[open] { transform: translateX(100%); } .menu[open]::backdrop { background: #02080d00; } }
+  :global(html:has(.menu[open])) { overflow: hidden; }
+  .menu-head { display: flex; align-items: center; justify-content: space-between; min-height: 5rem; margin-right: -0.75rem; font-weight: 500; color: var(--color-titanium); }
+  .menu nav { display: flex; flex: 1; flex-direction: column; }
+  .menu li { border-top: 1px solid rgb(216 222 226 / 0.16); }
+  .menu li:last-child { border-bottom: 1px solid rgb(216 222 226 / 0.16); }
+  .menu li a { display: flex; align-items: center; justify-content: space-between; min-height: 3.5rem; font-size: 1.15rem; font-weight: 500; }
+  .menu li :global(svg) { color: var(--color-ember); }
+  .menu .button { margin-top: auto; }
+  .menu ul { margin-bottom: 2rem; }
 </style>
 
 <script>
@@ -52,6 +66,8 @@ import { nav } from '../content';
   const opener = document.querySelector('[data-menu-open]')!;
   opener.addEventListener('click', () => menu.showModal());
   document.querySelector('[data-menu-close]')!.addEventListener('click', () => menu.close());
+  // A press on the dimmed page beside the panel lands on the dialog itself.
+  menu.addEventListener('click', (e) => { if (e.target === menu && e.clientX < menu.getBoundingClientRect().left) menu.close(); });
   menu.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => menu.close()));
   matchMedia('(min-width: 48rem)').addEventListener('change', (e) => { if (e.matches) menu.close(); });
 </script>

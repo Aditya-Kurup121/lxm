@@ -11,9 +11,10 @@ import { capabilities, type CapabilityId } from '../../content';
 const ORDER = capabilities.map((c) => c.id);
 type Presence = RefObject<Record<CapabilityId, number>>;
 
+/** Clockwise seen from the front, so the rounded leading edge of each blade goes first. */
 const useSpin = (speed: number) => {
   const ref = useRef<THREE.Group>(null);
-  useFrame((_, dt) => { if (ref.current && !isStill()) ref.current.rotation.z += Math.min(dt, 0.05) * speed; });
+  useFrame((_, dt) => { if (ref.current && !isStill()) ref.current.rotation.z -= Math.min(dt, 0.05) * speed; });
   return ref;
 };
 
@@ -114,7 +115,7 @@ function Vessel({ m }: { m: Materials }) {
     ripple(t);
     ship.current.position.y = Math.sin(t * 0.9) * 0.022;
     ship.current.rotation.set(Math.sin(t * 0.7) * 0.022, 0, Math.sin(t * 0.9 + 0.8) * 0.018);
-    radar.current!.rotation.y += Math.min(dt, 0.05) * 1.6;
+    radar.current!.rotation.y -= Math.min(dt, 0.05) * 1.6;
   });
   return (
     <group rotation={[0.2, -0.62, 0]} position={[-0.12, -0.3, 0]} scale={0.8}>

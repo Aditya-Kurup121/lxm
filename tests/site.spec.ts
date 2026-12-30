@@ -62,6 +62,10 @@ test('navigation works', async ({ page, isMobile }) => {
     await page.getByRole('button', { name: 'Open menu' }).click();
     const menu = page.getByRole('dialog');
     await expect(menu).toBeVisible();
+    expect((await menu.boundingBox())!.width).toBeLessThan(page.viewportSize()!.width * 0.85); // the page stays visible beside it
+    await page.mouse.click(20, 400);
+    await expect(menu).toBeHidden();
+    await page.getByRole('button', { name: 'Open menu' }).click();
     await page.keyboard.press('Escape');
     await expect(menu).toBeHidden();
     await page.getByRole('button', { name: 'Open menu' }).click();
