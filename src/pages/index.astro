@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Capabilities from '../components/Capabilities.astro';
+import Materials from '../components/Materials.astro';
+import Approach from '../components/Approach.astro';
+import Closing from '../components/Closing.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+---
+<Base>
+  <div id="top"></div>
+  <Nav />
+  <main id="main" tabindex="-1" class="outline-none">
+    <Hero />
+    <About />
+    <Capabilities />
+    <Materials />
+    <Approach />
+    <Closing />
+    <Contact />
+  </main>
+  <Footer />
+</Base>

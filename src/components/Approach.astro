@@ -1,0 +1,37 @@
+---
+import Scene from './Scene';
+import Heading from './Heading.astro';
+import { approach } from '../content';
+---
+<section id="approach" class="bg-offwhite">
+  <div data-sequence-track class="track">
+    <div class="frame" data-stage>
+      <img src="/stills/sequence.webp" alt="One rotor blade opened into its layers" width="2160" height="1350" loading="lazy" class="still picture" />
+      <Scene client:idle name="sequence" />
+      <div data-intro class="intro">
+        <Heading kicker={approach.kicker} title={approach.title} />
+        <p class="mt-6 max-w-[34rem] text-(length:--text-lead) leading-[1.4] text-graphite">{approach.lead}</p>
+      </div>
+      <ol class="steps">
+        {approach.steps.map((s) => (
+          <li data-step><p class="mb-3 font-medium text-graphite">{s.stage}</p><h3>{s.title}</h3><p class="mt-4 max-w-[32rem] text-lg leading-relaxed text-graphite">{s.text}</p></li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>
+<style is:global>
+  /* Still version: used without WebGL and with reduced motion. */
+  .track .frame { position: relative; display: flex; flex-direction: column; gap: 2.5rem; padding: var(--spacing-section) var(--spacing-edge); }
+  .track .picture { width: 100%; height: auto; }
+  .track .intro { order: -1; }
+  .track h3 { font-size: clamp(2rem, 3.6vw, 3.6rem); line-height: 1; font-weight: 600; letter-spacing: -0.04em; }
+  .track .steps { display: grid; gap: 2.5rem; }
+  @media (min-width: 64rem) { [data-sequence='still'] .track .steps { grid-template-columns: repeat(3, 1fr); } }
+
+  [data-sequence='live'] .track { height: 480vh; }
+  [data-sequence='live'] .track .frame { position: sticky; top: 0; height: 100svh; min-height: 34rem; padding: 0; overflow: hidden; display: block; }
+  [data-sequence='live'] .track .picture { position: absolute; inset: 0; height: 100%; object-fit: cover; opacity: 0; }
+  [data-sequence='live'] .track .intro, [data-sequence='live'] .track .steps li { position: absolute; left: var(--spacing-edge); right: var(--spacing-edge); bottom: clamp(1.75rem, 7vh, 4.5rem); }
+  [data-sequence='live'] .track .steps li { visibility: hidden; opacity: 0; }
+</style>

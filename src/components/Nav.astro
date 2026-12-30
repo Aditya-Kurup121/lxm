@@ -1,0 +1,48 @@
+---
+import { Menu, X } from 'lucide-react';
+import { nav } from '../content';
+---
+<header data-nav class="group fixed inset-x-0 top-0 z-50 text-offwhite transition-colors duration-500 data-[solid=true]:text-midnight">
+  <div class="absolute inset-0 origin-top scale-y-0 border-b border-titanium bg-offwhite transition-transform duration-500 ease-settle group-data-[solid=true]:scale-y-100"></div>
+  <div class="relative flex h-20 items-center justify-between px-edge">
+    <a href="#top" class="relative block h-7 w-[10.9rem] shrink-0" aria-label="Luxarde Advanced Materials, back to top">
+      <img src="/brand/luxarde-white-compact.svg" alt="" width="174" height="28" class="absolute inset-0 transition-opacity duration-500 group-data-[solid=true]:opacity-0" />
+      <img src="/brand/luxarde-navy-compact.svg" alt="" width="174" height="28" class="absolute inset-0 opacity-0 transition-opacity duration-500 group-data-[solid=true]:opacity-100" />
+    </a>
+    <nav aria-label="Main" class="hidden gap-10 text-[0.95rem] font-medium md:flex">
+      {nav.map((n) => <a href={n.href} class="link">{n.label}</a>)}
+    </nav>
+    <button type="button" data-menu-open aria-haspopup="dialog" aria-label="Open menu" class="-mr-3 grid size-12 place-items-center md:hidden"><Menu size={26} strokeWidth={1.6} aria-hidden="true" /></button>
+  </div>
+</header>
+
+<dialog data-menu aria-label="Menu" class="menu m-0 h-dvh max-h-none w-full max-w-none bg-midnight text-offwhite">
+  <div class="flex h-full flex-col px-edge pb-10">
+    <div class="flex h-20 shrink-0 items-center justify-between">
+      <img src="/brand/luxarde-white-compact.svg" alt="Luxarde" width="174" height="28" />
+      <button type="button" data-menu-close aria-label="Close menu" class="-mr-3 grid size-12 place-items-center"><X size={26} strokeWidth={1.6} aria-hidden="true" /></button>
+    </div>
+    <nav aria-label="Mobile" class="mt-auto flex flex-col">
+      {nav.map((n) => <a href={n.href} class="font-display py-2 text-5xl leading-tight font-bold tracking-[-0.04em]">{n.label}</a>)}
+    </nav>
+  </div>
+</dialog>
+
+<style>
+  .menu { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); transition: clip-path 0.55s var(--ease-settle), display 0.55s allow-discrete, overlay 0.55s allow-discrete; }
+  .menu[open] { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+  @starting-style { .menu[open] { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); } }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-nav]')!;
+  const hero = document.querySelector<HTMLElement>('[data-hero]')!;
+  // Solid once the hero has mostly gone.
+  new IntersectionObserver(([e]) => { header.dataset.solid = String(!e.isIntersecting); }, { rootMargin: '-88px 0px 0px 0px', threshold: 0 }).observe(hero.querySelector('[data-hero-end]')!);
+  const menu = document.querySelector<HTMLDialogElement>('[data-menu]')!;
+  const opener = document.querySelector('[data-menu-open]')!;
+  opener.addEventListener('click', () => menu.showModal());
+  document.querySelector('[data-menu-close]')!.addEventListener('click', () => menu.close());
+  menu.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => menu.close()));
+  matchMedia('(min-width: 48rem)').addEventListener('change', (e) => { if (e.matches) menu.close(); });
+</script>

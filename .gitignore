@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+test-results/
+playwright-report/
+.env*
+
+# Working files kept on this computer only
+design-concepts/
+review/

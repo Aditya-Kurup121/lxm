@@ -1,0 +1,40 @@
+{
+  "name": "luxarde-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "npm run check && astro build",
+    "preview": "astro preview",
+    "test": "playwright test",
+    "stills": "node scripts/capture-stills.mjs",
+    "check": "node --experimental-require-module node_modules/@astrojs/check/bin/astro-check.js"
+  },
+  "dependencies": {
+    "@astrojs/react": "^4.4.2",
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/space-grotesk": "^6.0.1",
+    "@fontsource/ibm-plex-mono": "^6.0.1",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.4",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^5.18.2",
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.97.0",
+    "motion": "^15.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.66.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "typescript": "^5.9.3"
+  }
+}

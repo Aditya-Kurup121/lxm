@@ -1,0 +1,83 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/space-grotesk';
+@import '@fontsource-variable/inter';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+
+/* Design tokens. The logo's red stays inside the logo; blue is used as light, never as a button. */
+@theme {
+  --color-midnight: #101820;
+  --color-graphite: #263746;
+  --color-titanium: #d8dee2;
+  --color-offwhite: #f4f5f3;
+  --color-signal: #4b91b9;
+
+  --font-display: 'Space Grotesk Variable', sans-serif;
+  --font-sans: 'Inter Variable', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --text-hero: 13.4vw;
+  --text-title: clamp(2.35rem, 5vw, 5.4rem);
+  --text-lead: clamp(1.25rem, 1.75vw, 1.75rem);
+
+  --spacing-edge: clamp(1.25rem, 3.9vw, 5rem);
+  --spacing-section: clamp(6rem, 13vw, 13rem);
+
+  --ease-settle: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+@media (min-width: 48rem) { :root { --text-hero: min(9vw, 17.5vh); } }
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; background: var(--color-midnight); }
+  body { font-family: var(--font-sans); color: var(--color-midnight); background: var(--color-offwhite); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--color-signal); outline-offset: 4px; }
+  ::selection { background: var(--color-signal); color: var(--color-midnight); }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, ::before, ::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+}
+
+@utility title {
+  font-family: var(--font-display);
+  font-size: var(--text-title);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+@layer components {
+  /* Title lines slide up out of these when they come into view (scripts/motion.ts). */
+  .title .line { display: block; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+  .title .line > span { display: block; }
+
+  .button {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 3.25rem; padding: 0 1.6rem;
+    border: 1px solid currentColor; border-radius: 2px; font-weight: 600; font-size: 0.95rem; white-space: nowrap;
+    position: relative; isolation: isolate; overflow: hidden; transition: color 0.35s var(--ease-settle), border-color 0.35s;
+  }
+  /* The fill slides off or on along the blade angle. */
+  .button::before {
+    content: ''; position: absolute; inset: -1px -20%; z-index: -1; background: var(--fill); transform: skewX(-20deg) translateX(-101%);
+    transition: transform 0.5s var(--ease-settle);
+  }
+  .button-solid { background: var(--color-titanium); border-color: var(--color-titanium); color: var(--color-midnight); --fill: var(--color-offwhite); }
+  .button-dark { background: var(--color-midnight); border-color: var(--color-midnight); color: var(--color-offwhite); --fill: var(--color-graphite); }
+  .button-line { color: var(--color-offwhite); --fill: var(--color-offwhite); }
+  @media (hover: hover) {
+    .button:hover::before { transform: skewX(-20deg) translateX(0); }
+    .button-line:hover { color: var(--color-midnight); }
+  }
+
+  .link { position: relative; display: inline-flex; align-items: center; min-height: 2.75rem; }
+  .link::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: 0.55rem; height: 1px; background: currentColor;
+    transform: scaleX(0); transform-origin: right; transition: transform 0.45s var(--ease-settle);
+  }
+  @media (hover: hover) { .link:hover::after { transform: scaleX(1); transform-origin: left; } }
+
+  /* 3D stages: the still picture sits underneath until the live scene has drawn. */
+  .still { transition: opacity 0.6s; }
+  [data-stage][data-live='true'] .still { opacity: 0; }
+}

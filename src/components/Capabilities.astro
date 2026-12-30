@@ -1,0 +1,12 @@
+---
+import Heading from './Heading.astro';
+import CapabilityShowcase from './CapabilityShowcase';
+import { capabilitiesHead as head } from '../content';
+---
+<section id="capabilities" class="bg-midnight pt-section text-offwhite">
+  <div class="grid gap-8 px-edge pb-12 md:grid-cols-12 md:items-end md:pb-0">
+    <Heading {...head} dark class="md:col-span-8" />
+    <p class="max-w-[28rem] leading-relaxed text-titanium md:col-span-4 md:justify-self-end">{head.lead}</p>
+  </div>
+  <CapabilityShowcase client:idle />
+</section>

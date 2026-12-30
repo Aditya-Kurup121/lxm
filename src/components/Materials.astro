@@ -1,0 +1,12 @@
+---
+import Heading from './Heading.astro';
+import MaterialShowcase from './MaterialShowcase';
+import { materialsHead as head } from '../content';
+---
+<section id="materials" class="bg-titanium pt-section">
+  <div class="grid gap-8 px-edge md:grid-cols-12 md:items-end">
+    <Heading {...head} class="md:col-span-8" />
+    <p class="max-w-[28rem] leading-relaxed text-graphite md:col-span-4 md:justify-self-end">{head.lead}</p>
+  </div>
+  <MaterialShowcase client:visible={{ rootMargin: '900px' }} />
+</section>

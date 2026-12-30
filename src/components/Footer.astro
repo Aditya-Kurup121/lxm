@@ -1,0 +1,17 @@
+---
+import { nav, site } from '../content';
+---
+<footer class="bg-midnight px-edge pt-20 pb-8 text-titanium">
+  <div class="flex flex-col gap-12 md:flex-row md:items-end md:justify-between">
+    <div>
+      <img src="/brand/luxarde-white.svg" alt="Luxarde Advanced Materials" width="1182" height="214" loading="lazy" class="w-full max-w-[21rem]" />
+      <p class="font-display mt-6 text-xl font-medium text-offwhite">Engineering beyond limits.</p>
+    </div>
+    <nav aria-label="Footer" class="flex flex-wrap gap-x-8">{nav.map((n) => <a href={n.href} class="link">{n.label}</a>)}</nav>
+  </div>
+  <div class="mt-16 flex flex-col gap-3 border-t border-titanium/20 pt-6 text-sm md:flex-row md:justify-between md:gap-8">
+    <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+    <p>Pictures and 3D models are illustrative and do not show Luxarde products.</p>
+    <p>{site.fields}</p>
+  </div>
+</footer>

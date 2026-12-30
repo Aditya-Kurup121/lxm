@@ -1,0 +1,27 @@
+---
+import Scene from './Scene';
+---
+<section data-hero data-stage class="relative h-svh min-h-[38rem] overflow-hidden bg-midnight text-offwhite">
+  <picture class="still absolute inset-0">
+    <source srcset="/stills/hero-phone.webp" media="(max-aspect-ratio: 999/1000)" type="image/webp" />
+    <img src="/stills/hero.webp" alt="" class="h-full w-full object-cover" fetchpriority="high" />
+  </picture>
+  <Scene client:idle name="hero" />
+  <div class="pointer-events-none absolute inset-x-0 top-0 h-40 bg-linear-to-b from-midnight/85 to-transparent"></div>
+  <div class="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-midnight/90 to-transparent md:hidden"></div>
+  <div class="pointer-events-none absolute inset-0 flex flex-col justify-end px-edge pb-7 md:pb-[6vh]">
+    <h1 class="font-display -ml-[0.045em] text-(length:--text-hero) leading-[0.88] font-bold tracking-[-0.055em] uppercase">
+      <span class="block overflow-hidden pt-[0.06em]"><span data-hero-line class="block">Engineering</span></span>
+      <span class="block overflow-hidden"><span data-hero-line class="block">Beyond</span></span>
+      <span class="block overflow-hidden pb-[0.04em]"><span data-hero-line class="block">Limits.</span></span>
+    </h1>
+    <div data-hero-rest class="pointer-events-auto mt-5 flex flex-col gap-5 md:mt-8 md:flex-row md:items-end md:gap-12">
+      <p class="leading-relaxed text-titanium md:w-[27rem]">Advanced materials and engineered solutions for demanding environments — where performance, precision and purposeful design come together.</p>
+      <div class="flex flex-col gap-3 sm:flex-row">
+        <a href="#capabilities" class="button button-solid">Explore capabilities</a>
+        <a href="#contact" class="button button-line bg-midnight/60">Discuss a project</a>
+      </div>
+    </div>
+  </div>
+  <span data-hero-end aria-hidden="true" class="absolute bottom-0 h-1/2 w-px"></span>
+</section>

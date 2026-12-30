@@ -1,0 +1,44 @@
+---
+import Heading from './Heading.astro';
+import { interests, site } from '../content';
+---
+<section id="contact" class="bg-offwhite px-edge py-section">
+  <div class="grid gap-x-10 gap-y-14 lg:grid-cols-12">
+    <div class="lg:col-span-6">
+      <Heading kicker="Contact" title={['Start a', 'conversation.']} />
+      <p class="mt-8 max-w-[32rem] text-lg leading-relaxed text-graphite">Share a little about your application, material challenge or engineering ambition. We’ll use it as a starting point for a focused discussion.</p>
+      <p class="mt-10 leading-relaxed text-graphite"><strong class="font-semibold text-midnight">{site.name}</strong><br />Engineering materials for demanding environments.</p>
+    </div>
+    <form data-enquiry data-endpoint={site.enquiryEndpoint} class="grid gap-6 lg:col-span-5 lg:col-start-8">
+      <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" placeholder="Your name" required /></div>
+      <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="name@company.com" required /></div>
+      <div class="field"><label for="interest">Area of interest</label><select id="interest" name="interest">{interests.map((i) => <option>{i}</option>)}</select></div>
+      <div class="field"><label for="message">Project overview</label><textarea id="message" name="message" rows="5" placeholder="Tell us what you are working on..."></textarea></div>
+      <button type="submit" class="button button-dark justify-self-start">Send enquiry</button>
+      <p data-enquiry-status role="status" class="min-h-6 leading-relaxed text-graphite"></p>
+    </form>
+  </div>
+</section>
+<style>
+  .field { display: grid; gap: 0.5rem; }
+  label { font-weight: 600; font-size: 0.95rem; }
+  input, select, textarea { width: 100%; min-height: 3.25rem; padding: 0.8rem 0.9rem; border: 1px solid rgb(38 55 70 / 0.55); border-radius: 2px; background: #fff; font: inherit; color: var(--color-midnight); }
+  textarea { resize: vertical; }
+  ::placeholder { color: rgb(38 55 70 / 0.75); }
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-enquiry]')!;
+  const status = form.querySelector<HTMLElement>('[data-enquiry-status]')!, button = form.querySelector('button')!;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const url = form.dataset.endpoint;
+    if (!url) { status.textContent = 'This form is not connected yet, so your enquiry was not sent.'; return; }
+    button.disabled = true; status.textContent = 'Sending…';
+    try {
+      const reply = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+      if (!reply.ok) throw new Error(String(reply.status));
+      form.reset(); status.textContent = 'Thank you. Your enquiry has been sent.';
+    } catch { status.textContent = 'Your enquiry could not be sent. Please try again.'; }
+    button.disabled = false;
+  });
+</script>

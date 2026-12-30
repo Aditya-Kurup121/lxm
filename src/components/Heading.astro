@@ -1,0 +1,9 @@
+---
+/** Section heading: a short label, then a title whose lines slide up when they come into view. */
+type Props = { kicker: string; title: string[]; class?: string; dark?: boolean };
+const { kicker, title, class: extra, dark = false } = Astro.props;
+---
+<div class={extra}>
+  <p class:list={['mb-5 font-medium', dark ? 'text-signal' : 'text-graphite']}>{kicker}</p>
+  <h2 class="title" data-rise>{title.map((line) => <span class="line"><span>{line}{' '}</span></span>)}</h2>
+</div>
