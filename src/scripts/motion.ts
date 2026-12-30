@@ -1,12 +1,11 @@
 import { animate, inView, scroll, stagger } from 'motion';
 
-/** Interface motion: hero headline, section titles, the statement in About, and the closing picture. */
+/** Interface motion: hero buttons (the headline is CSS, in Hero.astro), section titles, the statement in About, and the closing picture. */
 if (document.documentElement.dataset.motion === 'full') {
   const settle = [0.2, 0.7, 0.1, 1] as const;
 
   if (scrollY < innerHeight / 2) {
-    animate('[data-hero-line]', { transform: ['translateY(105%)', 'translateY(0%)'] }, { duration: 1.1, delay: stagger(0.12), ease: settle });
-    animate('[data-hero-rest]', { opacity: [0, 1] }, { duration: 0.9, delay: 0.7 });
+    animate('[data-hero-rest]', { opacity: [0, 1] }, { duration: 0.9, delay: 1.9 });
   }
 
   const text = document.querySelector<HTMLElement>('[data-lines]');

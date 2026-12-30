@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/space-grotesk';
 @import '@fontsource-variable/inter';
+@import '@fontsource/krona-one/latin-400.css';
 @import '@fontsource/ibm-plex-mono/latin-400.css';
 
 /* Design tokens. The logo's red stays inside the logo; blue is used as light, never as a button. */
@@ -12,10 +13,12 @@
   --color-signal: #4b91b9;
 
   --font-display: 'Space Grotesk Variable', sans-serif;
+  /* Wide, squared letters like the LUXARDE lettering. Used for the hero only. */
+  --font-hero: 'Krona One', sans-serif;
   --font-sans: 'Inter Variable', sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
 
-  --text-hero: 13.4vw;
+  --text-hero: 19.6vw;
   --text-title: clamp(2.35rem, 5vw, 5.4rem);
   --text-lead: clamp(1.25rem, 1.75vw, 1.75rem);
 
@@ -25,7 +28,7 @@
   --ease-settle: cubic-bezier(0.2, 0.7, 0.1, 1);
 }
 
-@media (min-width: 48rem) { :root { --text-hero: min(9vw, 17.5vh); } }
+@media (min-width: 48rem) { :root { --text-hero: min(9.8vw, 18vh); } }
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 5rem; background: var(--color-midnight); }

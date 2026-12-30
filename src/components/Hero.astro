@@ -1,5 +1,6 @@
 ---
 import Scene from './Scene';
+import { breakFreeFrom } from '../content';
 ---
 <section data-hero data-stage class="relative h-svh min-h-[38rem] overflow-hidden bg-midnight text-offwhite">
   <picture class="still absolute inset-0">
@@ -10,14 +11,16 @@ import Scene from './Scene';
   <div class="pointer-events-none absolute inset-x-0 top-0 h-40 bg-linear-to-b from-midnight/85 to-transparent"></div>
   <div class="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-linear-to-t from-midnight/90 to-transparent md:hidden"></div>
   <div class="pointer-events-none absolute inset-0 flex flex-col justify-end px-edge pb-7 md:pb-[6vh]">
-    <h1 class="font-display -ml-[0.045em] text-(length:--text-hero) leading-[0.88] font-bold tracking-[-0.055em] uppercase">
-      <span class="block overflow-hidden pt-[0.06em]"><span data-hero-line class="block">Engineering</span></span>
-      <span class="block overflow-hidden"><span data-hero-line class="block">Beyond</span></span>
-      <span class="block overflow-hidden pb-[0.04em]"><span data-hero-line class="block">Limits.</span></span>
+    <h1 class="hero-title">
+      <span class="sr-only">Break free</span>
+      <span aria-hidden="true" class="word break"><span class="half upper">BREAK</span><span class="half lower">BREAK</span></span>
+      <span aria-hidden="true" class="word free"><span>FREE</span></span>
     </h1>
-    <div data-hero-rest class="pointer-events-auto mt-5 flex flex-col gap-5 md:mt-8 md:flex-row md:items-end md:gap-12">
-      <p class="leading-relaxed text-titanium md:w-[27rem]">Advanced materials and engineered solutions for demanding environments — where performance, precision and purposeful design come together.</p>
-      <div class="flex flex-col gap-3 sm:flex-row">
+    <div class="mt-6 flex flex-col gap-7 md:mt-9 lg:flex-row lg:items-end lg:justify-between">
+      <ul class="from">
+        {breakFreeFrom.map((what, i) => <li style={`--i:${i}`}><span><span class="lead">From</span> {what}</span></li>)}
+      </ul>
+      <div data-hero-rest class="pointer-events-auto flex flex-col gap-3 sm:flex-row">
         <a href="#capabilities" class="button button-solid">Explore capabilities</a>
         <a href="#contact" class="button button-line bg-midnight/60">Discuss a project</a>
       </div>
@@ -25,3 +28,34 @@ import Scene from './Scene';
   </div>
   <span data-hero-end aria-hidden="true" class="absolute bottom-0 h-1/2 w-px"></span>
 </section>
+<style>
+  .hero-title { font-family: var(--font-hero); font-size: var(--text-hero); font-weight: 400; line-height: 0.98; letter-spacing: -0.035em; margin-left: -0.075em; white-space: nowrap; }
+  .word { display: block; position: relative; width: max-content; }
+  /* BREAK is two copies, each showing one side of a slanted cut. The cut opens and the halves slip apart. */
+  .half { display: block; }
+  .upper { clip-path: polygon(-10% -10%, 110% -10%, 110% 33%, -10% 69%); animation: rise 0.9s var(--ease-settle) backwards, slip-up 0.7s 0.95s cubic-bezier(0.2, 1.3, 0.3, 1) both; }
+  .lower { position: absolute; inset: 0; clip-path: polygon(-10% 69%, 110% 33%, 110% 110%, -10% 110%); animation: rise 0.9s var(--ease-settle) backwards, slip-down 0.7s 0.95s cubic-bezier(0.2, 1.3, 0.3, 1) both; }
+  /* A glint runs along the cut just before it opens. */
+  .break::after { content: ''; position: absolute; left: -6%; right: -6%; top: 51%; height: 2px; background: linear-gradient(90deg, transparent, #fff 45%, var(--color-signal) 60%, transparent); transform: rotate(-4.1deg); animation: glint 0.6s 0.72s cubic-bezier(0.6, 0, 0.3, 1) both; }
+  .free { overflow: hidden; padding-right: 0.1em; }
+  .free > span { display: block; animation: rise 0.9s 0.12s var(--ease-settle) backwards; }
+
+  .from { font-family: var(--font-hero); font-size: clamp(0.95rem, min(4.15vw, 2.5vh), 1.15rem); line-height: 1.75; color: var(--color-offwhite); }
+  .from li { overflow: hidden; }
+  .from li > span { display: block; animation: arrive 0.75s calc(1.25s + var(--i) * 0.16s) var(--ease-settle) backwards; }
+  .lead { color: #8fbad3; }
+  @media (min-width: 48rem) { .from { font-size: clamp(1.15rem, min(1.6vw, 2.9vh), 2rem); } }
+
+  @keyframes rise { from { opacity: 0; translate: 0 0.5em; } }
+  @keyframes slip-up { from { transform: none; } to { transform: translate(0.075em, -0.028em); } }
+  @keyframes slip-down { from { transform: none; } to { transform: translate(-0.015em, 0.028em); } }
+  @keyframes glint { from { clip-path: inset(-4px 100% -4px 0); } 55% { clip-path: inset(-4px 0 -4px 0); } to { clip-path: inset(-4px 0 -4px 100%); } }
+  @keyframes arrive { from { opacity: 0; transform: translateX(-1.2em) skewX(-20deg); } }
+  /* Reduced motion: show the finished state straight away. */
+  @media (prefers-reduced-motion: reduce) {
+    .upper, .lower, .break::after, .free > span, .from li > span { animation: none; }
+    .upper { transform: translate(0.075em, -0.028em); }
+    .lower { transform: translate(-0.015em, 0.028em); }
+    .break::after { display: none; }
+  }
+</style>
