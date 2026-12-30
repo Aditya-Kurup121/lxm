@@ -38,7 +38,7 @@ export default function CapabilityShowcase() {
             <div className={`transition-opacity duration-500 ${active === c.id ? '' : 'lg:opacity-40'}`}>
               <h3 className="text-[clamp(2rem,3.6vw,3.6rem)] leading-none font-semibold tracking-[-0.04em]">{c.name}</h3>
               <p className="mt-5 max-w-[27rem] text-lg leading-relaxed text-titanium">{c.text}</p>
-              <a href={c.link.href} className="link mt-3 font-semibold">{c.link.label}</a>
+              <a href={c.link.href} className="link link-marked mt-3 font-semibold">{c.link.label}</a>
             </div>
           </article>
         ))}

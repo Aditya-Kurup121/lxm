@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Nav from '../components/Nav.astro';
+import Scene from '../components/Scene';
 import Hero from '../components/Hero.astro';
 import About from '../components/About.astro';
 import Capabilities from '../components/Capabilities.astro';
@@ -14,8 +15,12 @@ import Footer from '../components/Footer.astro';
   <div id="top"></div>
   <Nav />
   <main id="main" tabindex="-1" class="outline-none">
-    <Hero />
-    <About />
+    {/* One background and one 3D scene run behind both sections, so the first flows into the second. */}
+    <div data-stage data-opening class="relative bg-offwhite">
+      <div class="pointer-events-none absolute inset-0"><div class="sticky top-0 h-svh overflow-hidden"><Scene client:idle name="opening" /></div></div>
+      <Hero />
+      <About />
+    </div>
     <Capabilities />
     <Materials />
     <Approach />

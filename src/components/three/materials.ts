@@ -26,7 +26,6 @@ export function useMaterials() {
       film: make({ color: 0x4b91b9, roughness: 0.18, transparent: true, opacity: 0.62, clearcoat: 1, depthWrite: false }),
       core: make({ color: 0xc9d0d4, metalness: 0.75, roughness: 0.38 }),
       titanium: metal(0xb9c0c5, 0.22),
-      cuff: metal(0xb9c0c5, 0.32),
       steel: metal(0x4a545c, 0.3),
       ring: metal(0x59636b, 0.25),
       propeller: metal(0xb4bcc2, 0.25),

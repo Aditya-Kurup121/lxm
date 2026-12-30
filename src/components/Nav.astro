@@ -37,7 +37,7 @@ import { nav } from '../content';
 <script>
   const header = document.querySelector<HTMLElement>('[data-nav]')!;
   const hero = document.querySelector<HTMLElement>('[data-hero]')!;
-  // Solid once the hero has mostly gone.
+  // Solid as soon as the page moves under it.
   new IntersectionObserver(([e]) => { header.dataset.solid = String(!e.isIntersecting); }, { rootMargin: '-88px 0px 0px 0px', threshold: 0 }).observe(hero.querySelector('[data-hero-end]')!);
   const menu = document.querySelector<HTMLDialogElement>('[data-menu]')!;
   const opener = document.querySelector('[data-menu-open]')!;

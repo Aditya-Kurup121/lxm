@@ -16,7 +16,6 @@
     "@fontsource-variable/inter": "^6.0.1",
     "@fontsource-variable/space-grotesk": "^6.0.1",
     "@fontsource/ibm-plex-mono": "^6.0.1",
-    "@fontsource/krona-one": "^6.0.0",
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "@react-three/postprocessing": "^3.2.4",

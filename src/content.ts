@@ -13,9 +13,6 @@ export const site = {
   readyToLaunch: false,
 };
 
-/** Hero: the headline runs on into each line. */
-export const breakFreeFrom = ['archaic methods', 'established limits', 'procrastinated thoughts', 'systematic vulnerabilities'];
-
 export const nav = [
   { label: 'About', href: '#about' },
   { label: 'Capabilities', href: '#capabilities' },

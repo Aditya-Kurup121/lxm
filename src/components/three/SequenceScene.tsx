@@ -72,6 +72,7 @@ export default function SequenceScene() {
         if (i < steps.length - 1) t.to(el, { autoAlpha: 0, y: -24, duration: 0.3 }, at[i + 1] - 0.2);
       });
       t.to({}, { duration: 0.4 });
+      t.fromTo('[data-progress]', { scaleX: 0 }, { scaleX: 1, duration: t.duration(), ease: 'none' }, 0);
     }, section);
     return () => ctx.revert();
   }, []);

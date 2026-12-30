@@ -17,11 +17,11 @@ const overflow = (page: Page) => page.evaluate(() => document.documentElement.sc
 test('3D scenes draw, pictures load and nothing errors', async ({ page }) => {
   const errors = watch(page);
   await page.goto('/?3d=on');
-  await expect(page.locator('[data-hero]')).toHaveAttribute('data-live', 'true', { timeout: 15_000 });
+  await expect(page.locator('[data-opening]')).toHaveAttribute('data-live', 'true', { timeout: 15_000 });
   await walk(page);
   // A scene only draws while it is on screen, so stop at each one.
   const stages = page.locator('[data-stage]');
-  await expect(stages).toHaveCount(5);
+  await expect(stages).toHaveCount(4);
   for (const stage of await stages.all()) {
     await stage.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await expect(stage).toHaveAttribute('data-live', 'true', { timeout: 15_000 });
@@ -40,8 +40,9 @@ test('page still works without 3D and never downloads it', async ({ page }) => {
   await expect(page.locator('canvas')).toHaveCount(0);
   await expect(page.locator('[data-step]')).toHaveCount(3);
   await expect(page.locator('[data-step]').first()).toBeVisible();
-  await page.getByText('High-Performance Alloys', { exact: true }).click();
-  await expect(page.locator('img[src*="finish-metal"]')).toBeVisible();
+  await expect(page.locator('img[src*="finish-metal"]')).toBeVisible(); // metal is the starting state
+  await page.getByText('Advanced Composites', { exact: true }).click();
+  await expect(page.locator('img[src*="finish-twill"]')).toBeVisible();
   expect(scenes).toEqual([]);
   expect(await overflow(page)).toBeLessThanOrEqual(0);
   expect(errors).toEqual([]);
@@ -99,6 +100,13 @@ test('the unconnected enquiry form never claims to have sent anything', async ({
   await page.getByLabel('Email').fill('test@example.com');
   await page.getByRole('button', { name: 'Send enquiry' }).click();
   await expect(page.getByRole('status')).toContainText('not sent');
+});
+
+test('the statement in About is shown in full', async ({ page }) => {
+  await page.goto('/?3d=off');
+  const text = '“Breakthrough performance begins when material science meets purposeful engineering.”';
+  await expect(page.locator('[data-lines] .sr-only')).toHaveText(text);
+  await expect(page.locator('[data-lines] [aria-hidden]')).toHaveText(text);
 });
 
 test('page metadata and structure are in place', async ({ page, request }) => {

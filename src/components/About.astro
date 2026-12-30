@@ -1,9 +1,8 @@
 ---
-import Scene from './Scene';
 import Heading from './Heading.astro';
 import { about } from '../content';
 ---
-<section id="about" class="overflow-hidden bg-offwhite px-edge pt-section pb-20 md:pb-32">
+<section id="about" class="relative px-edge pt-section pb-20 md:pb-32">
   <div class="grid items-center gap-x-10 gap-y-12 lg:grid-cols-12">
     <div class="lg:col-span-7">
       <Heading kicker={about.kicker} title={about.title} />
@@ -11,12 +10,11 @@ import { about } from '../content';
         {about.text.map((t) => <p>{t}</p>)}
       </div>
     </div>
-    <div data-stage data-lattice class="relative aspect-square w-full max-w-[40rem] justify-self-center lg:col-span-5">
+    <div data-slot="about" class="relative aspect-square w-full max-w-[40rem] justify-self-center lg:col-span-5">
       <img src="/stills/lattice.webp" alt="Atoms joined in a regular metal lattice" width="1000" height="1000" loading="lazy" class="still absolute inset-0 h-full w-full object-contain" />
-      <Scene client:idle name="lattice" />
     </div>
   </div>
-  <p data-lines class="font-display mt-16 max-w-[24em] text-[clamp(1.7rem,3.5vw,3.6rem)] leading-[1.12] font-medium tracking-[-0.03em] text-balance md:mt-24">{about.statement}</p>
+  <p data-lines class="font-display mt-16 max-w-[24em] text-[clamp(1.7rem,3.5vw,3.6rem)] leading-[1.12] font-medium tracking-[-0.03em] text-balance md:mt-24"><Fragment set:html={about.statement.replace(/[“”]/g, '<span class="text-ember">$&</span>')} /></p>
   <dl class="mt-14 grid gap-x-10 sm:grid-cols-3 md:mt-24">
     {about.pillars.map((p) => (
       <div class="border-t border-graphite/35 py-5"><dt class="font-display text-xl font-semibold tracking-[-0.02em]">{p.title}</dt><dd class="mt-1 text-graphite">{p.text}</dd></div>

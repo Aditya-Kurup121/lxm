@@ -8,7 +8,7 @@ const browser = await chromium.launch({ channel: process.env.CHANNEL ?? 'chrome'
 const open = async (width, height, scale) => {
   const page = await browser.newPage({ viewport: { width, height }, deviceScaleFactor: scale });
   await page.goto(url);
-  await page.waitForSelector('[data-hero][data-live=true]');
+  await page.waitForSelector('[data-opening][data-live=true]');
   return page;
 };
 const shoot = async (page, stage, name, quality = 0.86) => {
@@ -26,12 +26,23 @@ const to = (page, selector, into) => page.evaluate(([s, f]) => {
 
 const ready = (page, stage) => page.waitForSelector(`${stage}[data-live=true]`);
 
+// The opening scene fills the window, so cut out the part behind each resting place.
+const cutout = async (page, slot, name) => {
+  const data = await page.evaluate((n) => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(() => {
+    const from = document.querySelector('[data-opening] canvas'), view = from.getBoundingClientRect(), r = document.querySelector(`[data-slot="${n}"]`).getBoundingClientRect(), k = from.width / view.width;
+    const side = Math.min(r.width, r.height), to = Object.assign(document.createElement('canvas'), { width: 1000, height: 1000 });
+    to.getContext('2d').drawImage(from, (r.left + (r.width - side) / 2 - view.left) * k, (r.top + (r.height - side) / 2 - view.top) * k, side * k, side * k, 0, 0, 1000, 1000);
+    done(to.toDataURL('image/webp', 0.86).split(',')[1]);
+  }))), slot);
+  fs.writeFileSync(`public/stills/${name}.webp`, Buffer.from(data, 'base64'));
+  console.log(name, Math.round(data.length * 0.75 / 1024) + ' KB');
+};
 const top = async () => {
   const p = await open(1440, 900, 1.5);
-  await shoot(p, '[data-hero]', 'hero');
-  await to(p, '[data-lattice]', 0); await ready(p, '[data-lattice]'); await p.waitForTimeout(4000);
-  await shoot(p, '[data-lattice]', 'lattice');
-  await p.setViewportSize({ width: 1200, height: 630 }); await to(p, '#top', 0); await p.waitForTimeout(2500);
+  await p.waitForTimeout(3500); await cutout(p, 'hero', 'hero-lattice');
+  await p.evaluate(() => { const r = document.querySelector('[data-slot="about"]').getBoundingClientRect(); scrollTo({ top: r.top + r.height / 2 - innerHeight / 2, behavior: 'instant' }); });
+  await p.waitForTimeout(3500); await cutout(p, 'about', 'lattice');
+  await p.setViewportSize({ width: 1200, height: 630 }); await to(p, '#top', 0); await p.waitForTimeout(3500);
   await p.screenshot({ path: 'public/og.jpg', type: 'jpeg', quality: 82 });
 };
 const capabilities = async () => {
@@ -52,7 +63,8 @@ const lower = async () => {
   await to(p, '[data-sequence-track]', 0.55); await ready(p, '[data-sequence-track] [data-stage]'); await p.waitForTimeout(2500);
   await shoot(p, '[data-sequence-track]', 'sequence');
 };
-const phone = async () => { const p = await open(390, 844, 2); await shoot(p, '[data-hero]', 'hero-phone'); };
-const parts = { top, capabilities, lower, phone };
+const parts = { top, capabilities, lower };
 await Promise.all((process.argv[2]?.split(',') ?? Object.keys(parts)).map((name) => parts[name]()));
-await browser.close();
+// Chrome sometimes hangs while closing after heavy 3D work; do not wait for it forever.
+await Promise.race([browser.close(), new Promise((r) => setTimeout(r, 4000))]);
+process.exit();

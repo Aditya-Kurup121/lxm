@@ -5,8 +5,7 @@ import { useEffect, useRef, useState, type ComponentType } from 'react';
  * Everyone else keeps the still picture and never downloads Three.js.
  */
 const scenes = {
-  hero: () => import('./three/HeroScene'),
-  lattice: () => import('./three/LatticeScene'),
+  opening: () => import('./three/OpeningScene'),
   capability: () => import('./three/CapabilityScene'),
   sequence: () => import('./three/SequenceScene'),
   material: () => import('./three/MaterialScene'),

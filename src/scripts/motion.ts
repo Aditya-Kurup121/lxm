@@ -1,17 +1,17 @@
 import { animate, inView, scroll, stagger } from 'motion';
 
-/** Interface motion: hero buttons (the headline is CSS, in Hero.astro), section titles, the statement in About, and the closing picture. */
+/** Interface motion: hero text, section titles, the statement in About, and the closing picture. */
 if (document.documentElement.dataset.motion === 'full') {
   const settle = [0.2, 0.7, 0.1, 1] as const;
 
   if (scrollY < innerHeight / 2) {
-    animate('[data-hero-rest]', { opacity: [0, 1] }, { duration: 0.9, delay: 1.9 });
+    animate('[data-hero-rest]', { opacity: [0, 1] }, { duration: 0.9, delay: 0.6 });
   }
 
   const text = document.querySelector<HTMLElement>('[data-lines]');
   if (text) {
     const words = text.textContent!.trim().split(/\s+/);
-    text.innerHTML = `<span class="sr-only">${words.join(' ')}</span><span aria-hidden="true">${words.map((w) => `<span data-word>${w}</span>`).join(' ')}</span>`;
+    text.innerHTML = `<span class="sr-only">${words.join(' ')}</span><span aria-hidden="true">${words.map((w) => `<span data-word>${w.replace(/[“”]/g, '<span class="text-ember">$&</span>')}</span>`).join(' ')}</span>`;
     const parts = text.querySelectorAll<HTMLElement>('[data-word]');
     parts.forEach((p) => { p.style.opacity = '0.18'; });
     inView(text, () => { animate(parts, { opacity: 1 }, { duration: 0.5, delay: stagger(0.045) }); }, { amount: 0.6 });
