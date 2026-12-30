@@ -115,7 +115,7 @@ test('the statement in About is shown in full', async ({ page }) => {
 
 test('page metadata and structure are in place', async ({ page, request }) => {
   await page.goto('/?3d=off');
-  await expect(page).toHaveTitle(/Luxarde Advanced Materials \| Engineering Beyond Limits/);
+  await expect(page).toHaveTitle(/Luxarde Advanced Materials \| Break Free/);
   await expect(page.locator('h1')).toHaveCount(1);
   expect(await page.locator('meta[name=description]').getAttribute('content')).toBeTruthy();
   expect(await page.evaluate(() => [...document.images].filter((i) => !i.hasAttribute('alt')).length)).toBe(0);

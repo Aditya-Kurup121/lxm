@@ -1,7 +1,7 @@
 /** All copy lives here. Source: the Luxarde Advanced Materials page supplied on 30 December 2026. */
 export const site = {
   name: 'Luxarde Advanced Materials',
-  title: 'Luxarde Advanced Materials | Engineering Beyond Limits',
+  title: 'Luxarde Advanced Materials | Break Free',
   description: 'Luxarde Advanced Materials — advanced materials, engineered structures and high-performance solutions for demanding environments.',
   fields: 'Materials · Marine · Mobility · Defence',
   /**
