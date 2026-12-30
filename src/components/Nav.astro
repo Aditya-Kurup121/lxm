@@ -4,12 +4,12 @@ import { nav } from '../content';
 ---
 <header data-nav class="group fixed inset-x-0 top-0 z-50 text-offwhite transition-colors duration-500 data-[solid=true]:text-midnight">
   <div class="absolute inset-0 origin-top scale-y-0 border-b border-titanium bg-offwhite transition-transform duration-500 ease-settle group-data-[solid=true]:scale-y-100"></div>
-  <div class="relative flex h-20 items-center justify-between px-edge">
-    <a href="#top" class="relative block h-7 w-[10.9rem] shrink-0" aria-label="Luxarde Advanced Materials, back to top">
-      <img src="/brand/luxarde-white-compact.svg" alt="" width="174" height="28" class="absolute inset-0 transition-opacity duration-500 group-data-[solid=true]:opacity-0" />
-      <img src="/brand/luxarde-navy-compact.svg" alt="" width="174" height="28" class="absolute inset-0 opacity-0 transition-opacity duration-500 group-data-[solid=true]:opacity-100" />
+  <div class="bar relative flex items-center justify-between px-edge">
+    <a href="#top" class="logo relative block shrink-0" aria-label="Luxarde Advanced Materials, back to top">
+      <img src="/brand/luxarde-white-compact.svg" alt="" width="174" height="28" class="absolute inset-0 h-full w-full transition-opacity duration-500 group-data-[solid=true]:opacity-0" />
+      <img src="/brand/luxarde-navy-compact.svg" alt="" width="174" height="28" class="absolute inset-0 h-full w-full opacity-0 transition-opacity duration-500 group-data-[solid=true]:opacity-100" />
     </a>
-    <nav aria-label="Main" class="hidden gap-10 text-[0.95rem] font-medium md:flex">
+    <nav aria-label="Main" class="menu-links hidden font-medium md:flex">
       {nav.map((n) => <a href={n.href} class="link">{n.label}</a>)}
     </nav>
     <button type="button" data-menu-open aria-haspopup="dialog" aria-label="Open menu" class="-mr-3 grid size-12 place-items-center md:hidden"><Menu size={26} strokeWidth={1.6} aria-hidden="true" /></button>
@@ -29,6 +29,15 @@ import { nav } from '../content';
 </dialog>
 
 <style>
+  /* Roomy over the first page, compact once the page moves under it. */
+  .bar { height: 5rem; transition: height 0.5s var(--ease-settle); }
+  .logo { width: 10.9rem; aspect-ratio: 1330 / 214; transition: width 0.5s var(--ease-settle); }
+  .menu-links { gap: 2.5rem; font-size: 0.95rem; }
+  @media (min-width: 64rem) and (min-aspect-ratio: 1/1) {
+    .menu-links { gap: calc(3.25 * var(--u)); font-size: clamp(0.95rem, calc(1.04 * var(--u)), 1.25rem); font-weight: 450; margin-right: -0.8vw; }
+    header:not([data-solid='true']) .bar { height: max(5rem, calc(7.25 * var(--u))); }
+    header:not([data-solid='true']) .logo { width: max(10.9rem, calc(15.15 * var(--u))); }
+  }
   .menu { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); transition: clip-path 0.55s var(--ease-settle), display 0.55s allow-discrete, overlay 0.55s allow-discrete; }
   .menu[open] { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
   @starting-style { .menu[open] { clip-path: polygon(0 0, 100% 0, 100% 0, 0 0); } }

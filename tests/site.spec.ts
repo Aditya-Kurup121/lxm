@@ -17,11 +17,11 @@ const overflow = (page: Page) => page.evaluate(() => document.documentElement.sc
 test('3D scenes draw, pictures load and nothing errors', async ({ page }) => {
   const errors = watch(page);
   await page.goto('/?3d=on');
-  await expect(page.locator('[data-opening]')).toHaveAttribute('data-live', 'true', { timeout: 15_000 });
+  await expect(page.locator('[data-hero]')).toHaveAttribute('data-live', 'true', { timeout: 15_000 });
   await walk(page);
   // A scene only draws while it is on screen, so stop at each one.
   const stages = page.locator('[data-stage]');
-  await expect(stages).toHaveCount(4);
+  await expect(stages).toHaveCount(5);
   for (const stage of await stages.all()) {
     await stage.evaluate((el) => el.scrollIntoView({ block: 'center', behavior: 'instant' }));
     await expect(stage).toHaveAttribute('data-live', 'true', { timeout: 15_000 });

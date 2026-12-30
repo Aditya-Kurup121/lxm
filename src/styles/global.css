@@ -1,9 +1,10 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/space-grotesk';
 @import '@fontsource-variable/inter';
+@import '@fontsource-variable/archivo/wdth.css';
 @import '@fontsource/ibm-plex-mono/latin-400.css';
 
-/* Design tokens. The logo's red (ember) appears only in small marks, thin lines and the hover of a main button; blue is used as light. */
+/* Design tokens. The logo's red (ember) appears in small marks, thin lines, the two enquiry buttons and button hovers; blue is used as light. */
 @theme {
   --color-midnight: #101820;
   --color-graphite: #263746;
@@ -16,7 +17,6 @@
   --font-sans: 'Inter Variable', sans-serif;
   --font-mono: 'IBM Plex Mono', monospace;
 
-  --text-hero: clamp(4rem, min(25vw, 15vh), 9rem);
   --text-title: clamp(2.35rem, 5vw, 5.4rem);
   --text-lead: clamp(1.25rem, 1.75vw, 1.75rem);
 
@@ -26,7 +26,8 @@
   --ease-settle: cubic-bezier(0.2, 0.7, 0.1, 1);
 }
 
-@media (min-width: 48rem) { :root { --text-hero: min(13.5vw, 25vh); } }
+/* One hundredth of a 1600 x 900 frame fitted inside the window. The first page and the header are sized with it. */
+:root { --u: min(1vw, 1.7778svh); }
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 5rem; background: var(--color-midnight); }
@@ -60,14 +61,14 @@
   }
   /* The fill slides off or on along the blade angle. */
   .button::before {
-    content: ''; position: absolute; inset: -1px -20%; z-index: -1; background: var(--fill); transform: skewX(-20deg) translateX(-101%);
+    content: ''; position: absolute; inset: -1px -20%; z-index: -1; background: var(--fill); transform: skewX(-21deg) translateX(-101%);
     transition: transform 0.5s var(--ease-settle);
   }
   .button-solid { background: var(--color-titanium); border-color: var(--color-titanium); color: var(--color-midnight); --fill: #cf0d1c; }
-  .button-dark { background: var(--color-midnight); border-color: var(--color-midnight); color: var(--color-offwhite); --fill: #cf0d1c; }
+  .button-ember { background: #cf0d1c; border-color: #cf0d1c; color: var(--color-offwhite); --fill: var(--color-midnight); }
   .button-light { color: var(--color-offwhite); --fill: var(--color-offwhite); }
   @media (hover: hover) {
-    .button:hover::before { transform: skewX(-20deg) translateX(0); }
+    .button:hover::before { transform: skewX(-21deg) translateX(0); }
     .button-solid:hover { color: var(--color-offwhite); }
     .button-light:hover { color: var(--color-midnight); }
   }
@@ -79,15 +80,14 @@
   }
   @media (hover: hover) { .link:hover::after { transform: scaleX(1); transform-origin: left; } }
 
-  /* Section labels start with a small bar cut at the slant of the logo. */
+  /* Section labels start with a small bar cut at 69 degrees, the slant of the D in the logo. */
   .kicker { display: flex; align-items: center; gap: 0.7rem; }
-  .kicker::before { content: ''; width: 0.42rem; height: 0.95rem; background: var(--color-ember); transform: skewX(-20deg); }
+  .kicker::before { content: ''; width: 0.42rem; height: 0.95rem; background: var(--color-ember); transform: skewX(-21deg); }
 
   /* The logo's red-to-blue sweep closes the page. */
   .footer::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--color-ember), #564280 45%, #0585cc); }
 
-  /* Shows a short red line at rest that grows on hover. */
-  .link-marked::after { transform: scaleX(0.22); transform-origin: left; }
+  .link-plain::after { height: 1px; background: currentColor; }
 
   /* 3D stages: the still picture sits underneath until the live scene has drawn. */
   .still { transition: opacity 0.6s; }

@@ -27,6 +27,7 @@ export function useMaterials() {
       core: make({ color: 0xc9d0d4, metalness: 0.75, roughness: 0.38 }),
       titanium: metal(0xb9c0c5, 0.22),
       steel: metal(0x4a545c, 0.3),
+      cuff: metal(0xb9c0c5, 0.32),
       ring: metal(0x59636b, 0.25),
       propeller: metal(0xb4bcc2, 0.25),
       nickel: metal(0x8b949b, 0.36),
